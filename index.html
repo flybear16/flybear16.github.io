@@ -3,68 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>飞熊 FeiXiong · 独立开发者</title>
+<title>飞熊 FEIXIONG · 独立开发者</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0d1117; color:#c9d1d9; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; }
-  .wrap { max-width:860px; margin:0 auto; padding:60px 24px; }
-  .hero { border-left:4px solid #f78166; padding-left:20px; margin-bottom:48px; }
-  .hero h1 { font-size:2.4em; color:#e6edf3; }
-  .hero .sub { color:#8b949e; margin-top:8px; font-size:1.05em; }
-  .hero .slogan { margin-top:14px; color:#f78166; font-size:1.15em; font-weight:600; }
-  h2 { color:#58a6ff; font-size:1.25em; margin:36px 0 16px; border-bottom:1px solid #21262d; padding-bottom:8px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:14px; }
-  .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:16px 18px; transition:border-color .2s; }
-  .card:hover { border-color:#58a6ff; }
-  .card b { color:#e6edf3; font-size:1.05em; }
-  .card .tag { display:inline-block; font-size:.75em; color:#7ee787; background:#12261e; border-radius:12px; padding:1px 10px; margin-left:8px; }
-  .card .tag.blue { color:#79c0ff; background:#121d2f; }
-  .card .tag.yellow { color:#e3b341; background:#2d2214; }
-  .card p { color:#8b949e; font-size:.92em; margin-top:6px; }
-  .card a { color:#58a6ff; text-decoration:none; font-size:.88em; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; }
-  .stat { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:16px; text-align:center; }
-  .stat .n { font-size:1.8em; color:#f78166; font-weight:700; }
-  .stat .l { color:#8b949e; font-size:.85em; margin-top:4px; }
-  footer { margin-top:56px; padding-top:20px; border-top:1px solid #21262d; color:#8b949e; font-size:.9em; display:flex; gap:24px; flex-wrap:wrap; }
-  footer a { color:#58a6ff; text-decoration:none; }
+  :root { --ink:#0a0a0a; --paper:#f5f0e8; --yellow:#ffd60a; --pink:#ff90e8; --cyan:#7dfaff; --green:#b8f2a9; --orange:#ffa552; }
+  body { background:var(--paper); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",ui-monospace,monospace; line-height:1.55; }
+  .marquee { background:var(--ink); color:var(--yellow); overflow:hidden; white-space:nowrap; padding:8px 0; font-weight:800; letter-spacing:2px; font-size:.85em; border-bottom:4px solid var(--ink); }
+  .marquee span { display:inline-block; animation:mq 22s linear infinite; }
+  @keyframes mq { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+  .wrap { max-width:900px; margin:0 auto; padding:48px 20px 80px; }
+  .hero { border:4px solid var(--ink); background:var(--yellow); box-shadow:10px 10px 0 var(--ink); padding:34px 28px; margin-bottom:40px; }
+  .hero h1 { font-size:3em; letter-spacing:-1px; text-transform:uppercase; }
+  .hero .sub { font-size:1.05em; margin-top:10px; font-weight:700; }
+  .hero .slogan { display:inline-block; margin-top:16px; background:var(--ink); color:var(--paper); padding:6px 16px; font-weight:800; font-size:1.1em; }
+  h2 { font-size:1.4em; text-transform:uppercase; display:inline-block; background:var(--cyan); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:4px 14px; margin:44px 0 22px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(400px,1fr)); gap:20px; }
+  .card { background:#fff; border:3px solid var(--ink); box-shadow:7px 7px 0 var(--ink); padding:18px 20px; transition:all .15s; }
+  .card:hover { transform:translate(-2px,-2px); box-shadow:11px 11px 0 var(--ink); }
+  .card b { font-size:1.1em; background:var(--pink); padding:0 6px; }
+  .card .tag { display:inline-block; font-size:.72em; font-weight:800; border:2px solid var(--ink); padding:0 8px; margin-left:6px; background:var(--green); }
+  .card .tag.now { background:var(--orange); }
+  .card p { margin-top:8px; font-size:.95em; }
+  .card a { color:var(--ink); font-weight:800; text-decoration:underline 3px var(--pink); }
+  .now li { background:#fff; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); list-style:none; padding:12px 16px; margin-bottom:12px; }
+  .now ul { list-style:none; }
+  .now b { background:var(--yellow); padding:0 6px; }
+  .principles { display:grid; grid-template-columns:repeat(auto-fill,minmax(400px,1fr)); gap:16px; }
+  .pr { border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:14px 18px; font-weight:700; }
+  .pr:nth-child(1) { background:var(--pink); } .pr:nth-child(2) { background:var(--cyan); }
+  .pr:nth-child(3) { background:var(--green); } .pr:nth-child(4) { background:var(--orange); }
+  .pr small { display:block; font-weight:400; margin-top:4px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .stat { border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:18px 10px; text-align:center; background:#fff; }
+  .stat .n { font-size:2em; font-weight:900; }
+  .stat .l { font-size:.82em; font-weight:700; margin-top:4px; }
+  .stat:nth-child(1) .n { background:var(--yellow); padding:0 8px; } .stat:nth-child(2) .n { background:var(--pink); padding:0 8px; }
+  .stat:nth-child(3) .n { background:var(--cyan); padding:0 8px; } .stat:nth-child(4) .n { background:var(--green); padding:0 8px; }
+  footer { margin-top:56px; border:4px solid var(--ink); background:var(--ink); color:var(--paper); padding:18px 24px; display:flex; gap:26px; flex-wrap:wrap; font-weight:700; }
+  footer a { color:var(--yellow); text-decoration:underline 3px var(--pink); }
 </style>
 </head>
 <body>
+<div class="marquee"><span>INDEPENDENT DEVELOPER ★ AI NATIVE WORKFLOW ★ 人出判断 AI 出工时 ★ SHIP &gt; PERFECT ★ 大航海观察员 ★ INDEPENDENT DEVELOPER ★ AI NATIVE WORKFLOW ★ 人出判断 AI 出工时 ★ SHIP &gt; PERFECT ★ 大航海观察员 ★&nbsp;</span></div>
 <div class="wrap">
   <div class="hero">
-    <h1>飞熊 <span style="color:#8b949e;font-size:.6em;">FeiXiong</span></h1>
-    <div class="sub">独立开发者 · AI 原生工作流实践者 · 一堂大航海观察员</div>
+    <h1>飞熊 FEIXIONG</h1>
+    <div class="sub">独立开发者 / AI 原生工作流实践者 / 一堂大航海观察员</div>
     <div class="slogan">人出判断，AI 出工时。</div>
   </div>
 
-  <h2>在做的</h2>
-  <div class="grid">
-    <div class="card"><b>AI 多模态连锁店巡检</b><span class="tag">业务方向</span><p>门店拍照上传，多模态模型按清单自动判定陈列/价签/卫生合规。闭环：AI 判定 → 督导纠错 → 反哺清单模型。</p></div>
-    <div class="card"><b>token 中转站工具线</b><span class="tag yellow">规划中</span><p>给 API 中转站站长做经营仪表盘：上游满血质检监控 + 对账/毛利引擎。自己就是站长，第一个用户是我。</p></div>
-    <div class="card"><b>被看见线</b><span class="tag blue">产线中</span><p>7 条短视频脚本（三母题）+ IndieTools.ai 工具导航。专治「好东西没人看见」。</p></div>
+  <h2>NOW</h2>
+  <div class="now">
+    <ul>
+      <li>▸ <b>巡检 A 步实测</b>：2-3 家真实连锁门店照片实测多模态判定，误报全部归因 —— 1 月底死线</li>
+      <li>▸ <b>token 工具线 v2-2</b>：给 API 中转站站长做上游满血质检监控（自己就是站长）</li>
+      <li>▸ <b>被看见线</b>：7 条短视频脚本进入拍摄排期，治「56 天 0 推广」</li>
+    </ul>
   </div>
 
-  <h2>已交付的</h2>
+  <h2>SHIPPED</h2>
   <div class="grid">
-    <div class="card"><b>SnapRender</b><span class="tag blue">API</span><p>URL → PNG/JPEG/PDF 渲染 API：fullPage、中文零乱码、Key 鉴权。四级验证链全绿。</p></div>
-    <div class="card"><b>feixiong-console</b><span class="tag">工作台</span><p>钉在 DSH 侧边栏的实时大屏：网关健康/任务进度/作业台账/容器心跳，30 秒刷新，真数据。</p></div>
-    <div class="card"><b>每日复盘搭子</b><span class="tag">49 天</span><p>每晚 23 点自动复盘：完成/不足/明日重点 + 决策看板。连续运行无间断。</p></div>
-    <div class="card"><b>dsh123 文档站</b><span class="tag blue">Docs</span><p>DeepSeek Harness 从入门到插件开发的三天实战全记录。<br><a href="https://flybear16.github.io/dsh123/" target="_blank">flybear16.github.io/dsh123 →</a></p></div>
-    <div class="card"><b>ai-inspection</b><span class="tag">飞轮</span><p>巡检飞轮四步闭环代码基线：采集→评审→验证→优化，纠错四分类归因路由。</p></div>
-    </div>
+    <div class="card"><b>SnapRender</b><span class="tag">API</span><p>URL → PNG/JPEG/PDF 渲染 API：fullPage、中文零乱码、Key 鉴权、并发保护。四级验证链全绿。</p></div>
+    <div class="card"><b>feixiong-console</b><span class="tag">工作台</span><p>钉在 DSH 侧边栏的实时大屏：网关健康 / 任务进度 / 作业台账 / 容器心跳，30 秒刷新，全部真数据。</p></div>
+    <div class="card"><b>每日复盘搭子</b><span class="tag">49 天</span><p>每晚 23:00 三段式复盘 + 决策看板：完成 / 不足 / 明日重点。决策债压缩成单字母催办。</p></div>
+    <div class="card"><b>dsh123 文档站</b><span class="tag blue">DOCS</span><p>DeepSeek Harness 三天入门到插件开发全记录，含插件 API 契约与踩坑。<br><a href="https://flybear16.github.io/dsh123/" target="_blank">flybear16.github.io/dsh123 →</a></p></div>
+    <div class="card"><b>ai-inspection</b><span class="tag">飞轮</span><p>巡检飞轮四步闭环代码基线：采集→评审→验证→优化，纠错四分类归因路由（误报→改规则）。</p></div>
+    <div class="card"><b>个人知识库</b><span class="tag">5 个月</span><p>与 Obsidian 同构的 Agent 记忆体系：每日笔记 / 知识图谱 / 语义检索。新会话 30 秒恢复满状态。</p></div>
+  </div>
+
+  <h2>原则</h2>
+  <div class="principles">
+    <div class="pr">闭环三问<small>AI 判定→反馈→改进跑不通的，降级为工具，不做方向。</small></div>
+    <div class="pr">分析先于盲试<small>同一动作失败 3 次即止损，先根因后重试。</small></div>
+    <div class="pr">验证先行<small>手工需求验证拿到付费信号，才准写代码。</small></div>
+    <div class="pr">记忆外置<small>一切状态落盘：会话可以死，上下文不能丢。</small></div>
+  </div>
 
   <h2>数字</h2>
   <div class="stats">
+    <div class="stat"><div class="n">49 天</div><div class="l">复盘无间断</div></div>
     <div class="stat"><div class="n">90 秒</div><div class="l">从想法到 URL</div></div>
     <div class="stat"><div class="n">7/10</div><div class="l">大航海任务完赛</div></div>
-    <div class="stat"><div class="n">49 天</div><div class="l">复盘无间断</div></div>
+    <div class="stat"><div class="n">5 个月</div><div class="l">知识库连续运行</div></div>
   </div>
 
   <footer>
-    <span>© 2026 飞熊</span>
-    <a href="https://github.com/flybear16" target="_blank">GitHub @flybear16</a>
-    <a href="https://github.com/flybear16/dsh123" target="_blank">dsh123 repo</a>
+    <span>© 2026 飞熊 FEIXIONG</span>
+    <a href="https://github.com/flybear16" target="_blank">GITHUB @flybear16</a>
+    <a href="https://flybear16.github.io/dsh123/" target="_blank">DSH123 DOCS</a>
     <span>微信 east196</span>
   </footer>
 </div>
