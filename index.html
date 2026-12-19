@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞熊 FeiXiong · 独立开发者</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0d1117; color:#c9d1d9; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; min-height:100vh; }
+  .wrap { max-width:860px; margin:0 auto; padding:60px 24px; }
+  .hero { border-left:4px solid #f78166; padding-left:20px; margin-bottom:48px; }
+  .hero h1 { font-size:2.4em; color:#e6edf3; }
+  .hero .sub { color:#8b949e; margin-top:8px; font-size:1.05em; }
+  .hero .slogan { margin-top:14px; color:#f78166; font-size:1.15em; font-weight:600; }
+  h2 { color:#58a6ff; font-size:1.25em; margin:36px 0 16px; border-bottom:1px solid #21262d; padding-bottom:8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:14px; }
+  .card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:16px 18px; transition:border-color .2s; }
+  .card:hover { border-color:#58a6ff; }
+  .card b { color:#e6edf3; font-size:1.05em; }
+  .card .tag { display:inline-block; font-size:.75em; color:#7ee787; background:#12261e; border-radius:12px; padding:1px 10px; margin-left:8px; }
+  .card .tag.blue { color:#79c0ff; background:#121d2f; }
+  .card .tag.yellow { color:#e3b341; background:#2d2214; }
+  .card p { color:#8b949e; font-size:.92em; margin-top:6px; }
+  .card a { color:#58a6ff; text-decoration:none; font-size:.88em; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; }
+  .stat { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:16px; text-align:center; }
+  .stat .n { font-size:1.8em; color:#f78166; font-weight:700; }
+  .stat .l { color:#8b949e; font-size:.85em; margin-top:4px; }
+  footer { margin-top:56px; padding-top:20px; border-top:1px solid #21262d; color:#8b949e; font-size:.9em; display:flex; gap:24px; flex-wrap:wrap; }
+  footer a { color:#58a6ff; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>飞熊 <span style="color:#8b949e;font-size:.6em;">FeiXiong</span></h1>
+    <div class="sub">独立开发者 · AI 原生工作流实践者 · 一堂大航海观察员</div>
+    <div class="slogan">人出判断，AI 出工时。</div>
+  </div>
+
+  <h2>在做的</h2>
+  <div class="grid">
+    <div class="card"><b>AI 多模态连锁店巡检</b><span class="tag">业务方向</span><p>门店拍照上传，多模态模型按清单自动判定陈列/价签/卫生合规。闭环：AI 判定 → 督导纠错 → 反哺清单模型。</p></div>
+    <div class="card"><b>token 中转站工具线</b><span class="tag yellow">规划中</span><p>给 API 中转站站长做经营仪表盘：上游满血质检监控 + 对账/毛利引擎。自己就是站长，第一个用户是我。</p></div>
+    <div class="card"><b>被看见线</b><span class="tag blue">产线中</span><p>7 条短视频脚本（三母题）+ IndieTools.ai 工具导航。专治「好东西没人看见」。</p></div>
+  </div>
+
+  <h2>已交付的</h2>
+  <div class="grid">
+    <div class="card"><b>SnapRender</b><span class="tag blue">API</span><p>URL → PNG/JPEG/PDF 渲染 API：fullPage、中文零乱码、Key 鉴权。四级验证链全绿。</p></div>
+    <div class="card"><b>feixiong-console</b><span class="tag">工作台</span><p>钉在 DSH 侧边栏的实时大屏：网关健康/任务进度/作业台账/容器心跳，30 秒刷新，真数据。</p></div>
+    <div class="card"><b>每日复盘搭子</b><span class="tag">49 天</span><p>每晚 23 点自动复盘：完成/不足/明日重点 + 决策看板。连续运行无间断。</p></div>
+    <div class="card"><b>dsh123 文档站</b><span class="tag blue">Docs</span><p>DeepSeek Harness 从入门到插件开发的三天实战全记录。<br><a href="https://flybear16.github.io/dsh123/" target="_blank">flybear16.github.io/dsh123 →</a></p></div>
+    <div class="card"><b>ai-inspection</b><span class="tag">飞轮</span><p>巡检飞轮四步闭环代码基线：采集→评审→验证→优化，纠错四分类归因路由。</p></div>
+    <div class="card"><b>作业流水线</b><span class="tag yellow">Skill</span><p>抓稿→笔记→质检→填页→提交→终验全链路，270+ 份作业实证。</p></div>
+  </div>
+
+  <h2>数字</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">270+</div><div class="l">份课程作业</div></div>
+    <div class="stat"><div class="n">28 万</div><div class="l">字累计输出</div></div>
+    <div class="stat"><div class="n">49 天</div><div class="l">复盘无间断</div></div>
+  </div>
+
+  <footer>
+    <span>© 2026 飞熊</span>
+    <a href="https://github.com/flybear16" target="_blank">GitHub @flybear16</a>
+    <a href="https://github.com/flybear16/dsh123" target="_blank">dsh123 repo</a>
+    <span>微信 east196</span>
+  </footer>
+</div>
+</body>
+</html>
